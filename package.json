@@ -1,0 +1,17 @@
+{
+  "name": "sdg-student-project-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student Project Showcase and Peer Review Portal (SDG 4 & SDG 9) with Selenium 4 POM E2E Automation Suite",
+  "scripts": {
+    "setup:server": "npm --prefix server install",
+    "setup:client": "npm --prefix client install",
+    "setup": "npm run setup:server && npm run setup:client",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test:e2e": "python selenium-tests/run_e2e.py",
+    "test:e2e:headed": "python selenium-tests/run_e2e.py --headed"
+  }
+}

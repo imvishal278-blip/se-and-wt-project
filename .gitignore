@@ -1,0 +1,9 @@
+node_modules/
+server/.env
+client/dist/
+selenium-tests/.venv/
+selenium-tests/.pytest_cache/
+selenium-tests/reports/
+__pycache__/
+*.pyc
+.DS_Store
