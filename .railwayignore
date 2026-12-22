@@ -1,0 +1,10 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+server/.mongo-tmp/
+server/.env
+client/dist/
+selenium-tests/
+se-and-wt-project/
+.pytest_cache/
+.git/

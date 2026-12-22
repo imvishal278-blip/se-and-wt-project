@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Building2, GraduationCap, KeyRound, Shield, UserCheck, UserPlus } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Award, Building2, Database, GraduationCap, KeyRound, Shield, UserCheck, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const PORTAL_ROLES = [
@@ -188,6 +188,27 @@ export default function LoginPage() {
                 </div>
               );
             })}
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
+            <Link
+              to="/showcase"
+              className="btn btn-secondary"
+              style={{ background: 'rgba(255,255,255,0.92)', color: '#0f172a' }}
+              data-testid="public-showcase-link"
+            >
+              <Award size={16} />
+              View Public Showcase (Everyone)
+            </Link>
+            <Link
+              to="/storage"
+              className="btn btn-secondary"
+              style={{ background: 'rgba(15, 23, 42, 0.72)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.28)' }}
+              data-testid="public-storage-link"
+            >
+              <Database size={16} />
+              Backend &amp; DB Storage (Teacher Guide)
+            </Link>
           </div>
         </div>
 

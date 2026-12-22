@@ -1,5 +1,5 @@
-import { NavLink, useNavigate } from 'react-router-dom';
-import { Award, ClipboardCheck, FolderKanban, LogOut, PlusCircle, ShieldCheck } from 'lucide-react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Award, ClipboardCheck, Database, FolderKanban, LogIn, LogOut, PlusCircle, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Navbar() {
@@ -30,6 +30,15 @@ export default function Navbar() {
           >
             <Award size={16} />
             Showcase
+          </NavLink>
+
+          <NavLink
+            to="/storage"
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            data-testid="nav-storage"
+          >
+            <Database size={16} />
+            Backend &amp; DB
           </NavLink>
 
           {user && (user.role === 'student' || user.role === 'admin') && (
@@ -77,7 +86,7 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-user">
-          {user && (
+          {user ? (
             <>
               <span className={`role-chip ${user.role}`} data-testid="nav-user-role">
                 {user.role === 'reviewer' ? 'viewer' : user.role}
@@ -95,6 +104,11 @@ export default function Navbar() {
                 Sign out
               </button>
             </>
+          ) : (
+            <Link to="/" className="btn btn-primary btn-sm" data-testid="nav-signin-link">
+              <LogIn size={14} />
+              Sign In / Portal
+            </Link>
           )}
         </div>
       </div>

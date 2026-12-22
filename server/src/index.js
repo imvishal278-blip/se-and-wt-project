@@ -10,6 +10,7 @@ import authRoutes from './routes/auth.js';
 import rubricRoutes from './routes/rubrics.js';
 import projectRoutes from './routes/projects.js';
 import reviewRoutes from './routes/reviews.js';
+import systemRoutes from './routes/system.js';
 
 const PORT = Number(process.env.PORT || 5050);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -38,6 +39,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/rubrics', rubricRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/system', systemRoutes);
 
 if (fs.existsSync(clientDistDir)) {
   app.use(express.static(clientDistDir));
