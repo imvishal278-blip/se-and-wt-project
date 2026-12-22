@@ -1,5 +1,6 @@
 node_modules/
 server/.env
+server/.mongo-tmp/
 client/dist/
 selenium-tests/.venv/
 selenium-tests/.pytest_cache/

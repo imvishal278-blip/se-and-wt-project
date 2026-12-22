@@ -1,11 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const mongoTempRoot = path.resolve(__dirname, '../../.mongo-tmp');
+
 let memoryServer = null;
+let tempDbPath = null;
 let connectionMode = 'unconnected';
 
 export async function connectDatabase() {
-  const configuredUri = process.env.MONGODB_URI?.trim();
+  const configuredUri = (process.env.MONGODB_URI || process.env.MONGO_URL)?.trim();
 
   if (configuredUri) {
     await mongoose.connect(configuredUri, {
@@ -15,8 +22,14 @@ export async function connectDatabase() {
     return { uri: configuredUri, mode: connectionMode };
   }
 
+  fs.mkdirSync(mongoTempRoot, { recursive: true });
+  tempDbPath = fs.mkdtempSync(path.join(mongoTempRoot, 'run-'));
+
   memoryServer = await MongoMemoryServer.create({
-    instance: { dbName: 'sdg_project_portal' },
+    instance: {
+      dbName: 'sdg_project_portal',
+      dbPath: tempDbPath,
+    },
   });
   const uri = memoryServer.getUri();
   await mongoose.connect(uri);
@@ -33,5 +46,9 @@ export async function closeDatabase() {
   if (memoryServer) {
     await memoryServer.stop();
     memoryServer = null;
+  }
+  if (tempDbPath) {
+    fs.rmSync(tempDbPath, { recursive: true, force: true });
+    tempDbPath = null;
   }
 }

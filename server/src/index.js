@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { connectDatabase, getDatabaseMode } from './config/db.js';
@@ -9,12 +12,14 @@ import projectRoutes from './routes/projects.js';
 import reviewRoutes from './routes/reviews.js';
 
 const PORT = Number(process.env.PORT || 5050);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDistDir = path.resolve(__dirname, '../../client/dist');
 
 const app = express();
 
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || ['http://localhost:5175', 'http://127.0.0.1:5175'],
+    origin: process.env.CLIENT_ORIGIN || true,
     credentials: true,
   })
 );
@@ -33,6 +38,14 @@ app.use('/api/auth', authRoutes);
 app.use('/api/rubrics', rubricRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/reviews', reviewRoutes);
+
+if (fs.existsSync(clientDistDir)) {
+  app.use(express.static(clientDistDir));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(clientDistDir, 'index.html'));
+  });
+}
 
 app.use((err, _req, res, _next) => {
   console.error('Unhandled API error:', err);
